@@ -36,6 +36,25 @@ build.bat
 Or cross-compile from Linux/macOS: `make CC=x86_64-w64-mingw32-gcc`.
 Pushing a tag such as `v1.0` makes the GitHub Actions workflow build the exe and attach it to a release.
 
+##Online multiplayer
+
+The game you build supports 2-player online multiplayer. The game's own link-cable mode runs over the
+internet instead of a cable.
+- Relay (easy, default): works on any home network with no router setup. The host presses Connect and gets a
+  room code, sends it to a friend, and the friend pastes it in.
+- Direct (IP): a straight connection between the two players. The host shares an IP address and port
+  (or the friends exchange codes if a direct link won't form), and the friend joins with that address.
+How to play:
+1. Both players build the game from the same ROM (USA) and start katam.exe.
+2. Press Esc to open the in-game menu and choose Online.
+3. One player picks Host, the other Join. Both must use the same mode (Relay or Direct).
+4. Press Connect, exchange the code or address, then start the game's link mode as you would with a cable.
+You can also start the link from the command line: katam.exe --host [port] or katam.exe --join address[:port].
+How it works: the game's link-cable traffic is carried over UDP, with a small delay buffer sized from the measured
+round trip so both sides run smoothly. In Relay mode the packets are passed through free public MQTT brokers
+(outbound TCP port 1883), which is why it works behind routers that block incoming connections. Rooms are named by a
+random code, but the relay traffic is not encrypted, so share codes only with people you trust.
+The in-game Online menu and the network link are added to the port by this builder's build script.
 ## How it works
 
 `src/launcher.c` copies your ROM next to itself, downloads [w64devkit](https://github.com/skeeto/w64devkit)
