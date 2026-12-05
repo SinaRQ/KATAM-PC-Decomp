@@ -37,7 +37,6 @@ Or cross-compile from Linux/macOS: `make CC=x86_64-w64-mingw32-gcc`.
 Pushing a tag such as `v1.0` makes the GitHub Actions workflow build the exe and attach it to a release.
 
 ##Online multiplayer
-
 The game you build supports 2-player online multiplayer. The game's own link-cable mode runs over the
 internet instead of a cable.
 - Relay (easy, default): works on any home network with no router setup. The host presses Connect and gets a
